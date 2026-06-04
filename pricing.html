@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — LitematicAI</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pricing.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="nav">
+<div class="container nav-inner">
+<a href="index.html" class="logo">
+<img src="assets/logo.png" alt="LitematicAI" class="logo-img">
+<span class="logo-text">LitematicAI</span>
+<span class="logo-blocks"><span class="lb"></span><span class="lb"></span><span class="lb"></span></span>
+</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="workspace.html">App</a>
+<a href="https://discord.gg/litematicai" target="_blank">Discord</a>
+<a href="workspace.html" class="nav-cta">Open App</a>
+</div>
+</div>
+</nav>
+
+<section class="pricing-hero">
+<div class="hero-orb hero-orb-1"></div>
+<div class="container">
+<div class="section-eyebrow">Pricing</div>
+<h1>Simple, fair pricing</h1>
+<p>Pay for what you use. 20% transparent markup on Claude API costs. No hidden fees.</p>
+<div class="billing-toggle">
+<button class="toggle-btn active" data-period="monthly">Monthly</button>
+<button class="toggle-btn" data-period="yearly">Yearly <span class="save-badge">Save 20%</span></button>
+</div>
+</div>
+</section>
+
+<section class="pricing-cards">
+<div class="container">
+<div class="cards-grid" id="cards-grid"></div>
+</div>
+</section>
+
+<section class="faq">
+<div class="container">
+<div class="section-head">
+<span class="section-eyebrow">FAQ</span>
+<h2>Frequently asked questions</h2>
+</div>
+<div class="faq-grid">
+<div class="faq-item">
+<h3>What counts as a "generation"?</h3>
+<p>One generation is one prompt you send to the AI. Editing/refining an existing structure also counts as one generation.</p>
+</div>
+<div class="faq-item">
+<h3>What does "Bring Your Own API Key" mean?</h3>
+<p>On the Free plan, you can use your own Anthropic API key. We never see or store it — it stays in your browser.</p>
+</div>
+<div class="faq-item">
+<h3>Why 20% markup?</h3>
+<p>Claude API costs us ~$0.13 per generation. We charge $0.16 equivalent in plan credits. The rest covers hosting.</p>
+</div>
+<div class="faq-item">
+<h3>Can I cancel anytime?</h3>
+<p>Yes. Cancel from your account settings. You'll keep access until the end of your billing period.</p>
+</div>
+<div class="faq-item">
+<h3>Do unused credits roll over?</h3>
+<p>Pro plan monthly credits do not roll over. Studio members get unlimited generations.</p>
+</div>
+<div class="faq-item">
+<h3>Refunds?</h3>
+<p>7-day money-back guarantee on all paid plans. No questions asked.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-inner">
+<div class="footer-brand">
+<a href="index.html" class="logo">
+<img src="assets/logo.png" alt="LitematicAI" class="logo-img">
+<span class="logo-text">LitematicAI</span>
+</a>
+<p>AI-powered Minecraft structure generator.</p>
+</div>
+<div class="footer-col">
+<h4>Product</h4>
+<a href="workspace.html">App</a>
+<a href="pricing.html">Pricing</a>
+<a href="index.html#features">Features</a>
+</div>
+<div class="footer-col">
+<h4>Community</h4>
+<a href="https://discord.gg/litematicai" target="_blank">Discord</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+</div>
+<div class="footer-col">
+<h4>Legal</h4>
+<a href="#">Terms</a>
+<a href="#">Privacy</a>
+<a href="#">Refund policy</a>
+</div>
+</div>
+<div class="footer-bottom">© 2024 LitematicAI.net — Not affiliated with Mojang or Microsoft.</div>
+</div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/pricing.js"></script>
+</body>
+</html>

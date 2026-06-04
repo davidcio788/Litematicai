@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LitematicAI — Generate Minecraft structures with AI</title>
+<meta name="description" content="Describe any build and get a ready-to-paste .litematic file in seconds. Powered by Claude 3.5 Sonnet.">
+<link rel="stylesheet" href="css/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="nav">
+<div class="container nav-inner">
+<a href="index.html" class="logo">
+<img src="assets/logo.png" alt="LitematicAI" class="logo-img">
+<span class="logo-text">LitematicAI</span>
+<span class="logo-blocks">
+<span class="lb"></span><span class="lb"></span><span class="lb"></span>
+</span>
+</a>
+<div class="nav-links">
+<a href="#features">Features</a>
+<a href="#how">How it works</a>
+<a href="pricing.html">Pricing</a>
+<a href="https://discord.gg/litematicai" class="nav-discord" target="_blank">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+Discord
+</a>
+<a href="workspace.html" class="nav-cta">Open App</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-orb hero-orb-1"></div>
+<div class="hero-orb hero-orb-2"></div>
+<div class="hero-grid-pattern"></div>
+<div class="container hero-inner">
+<div class="hero-eyebrow">
+<span class="eyebrow-dot"></span>
+<span>Powered by Claude 3.5 Sonnet</span>
+<span class="eyebrow-divider"></span>
+<span class="eyebrow-pulse">v2.0 just shipped</span>
+</div>
+<h1 class="hero-title">
+Generate Minecraft<br>
+structures with <span class="grad">AI</span>
+</h1>
+<p class="hero-sub">
+Describe any build, a castle, a spaceship, a koi pond, and get a ready-to-paste
+<code>.litematic</code> file in seconds. Edit it in a 3D viewer, then load it
+in Minecraft with Litematica.
+</p>
+<div class="hero-actions">
+<a href="workspace.html" class="btn btn-primary">
+Start building
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</a>
+<a href="pricing.html" class="btn btn-secondary">See pricing</a>
+</div>
+<div class="hero-meta">
+<div><strong>12,400+</strong><span>Structures generated</span></div>
+<div class="meta-divider"></div>
+<div><strong>250+</strong><span>Minecraft blocks</span></div>
+<div class="meta-divider"></div>
+<div><strong>~30s</strong><span>Average build time</span></div>
+</div>
+<div class="hero-meta-image">
+<img src="assets/image1.png" alt="LitematicAI in action">
+</div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="container">
+<div class="section-head">
+<span class="section-eyebrow">Workflow</span>
+<h2>From idea to in-game in three steps</h2>
+</div>
+<div class="how-grid">
+<article class="how-card">
+<div class="how-num">01</div>
+<h3>Describe</h3>
+<p>Type a prompt in plain English. Pick a size, small, medium, large, or epic.</p>
+<div class="how-mock">
+<div class="mock-prompt">
+<span class="cursor-blink">"</span>a medieval watchtower with a beacon on top<span class="cursor-blink">"</span>
+</div>
+</div>
+</article>
+<article class="how-card">
+<div class="how-num">02</div>
+<h3>Generate</h3>
+<p>Claude places every block. The 3D blueprint appears with real textures and orbit controls.</p>
+<div class="how-mock how-mock-grid">
+<div class="mock-row"><span></span><span></span><span></span><span class="b2"></span><span class="b2"></span></div>
+<div class="mock-row"><span></span><span class="b3"></span><span></span><span class="b2"></span><span class="b2"></span></div>
+<div class="mock-row"><span class="b3"></span><span class="b3"></span><span class="b3"></span><span class="b4"></span><span class="b4"></span></div>
+<div class="grid-status"><span class="dot-live"></span>Claude is building...</div>
+</div>
+</article>
+<article class="how-card">
+<div class="how-num">03</div>
+<h3>Edit &amp; export</h3>
+<p>Select parts, ask the AI to change them, or paint and delete blocks manually. Then export.</p>
+<div class="how-mock how-mock-file">
+<div class="file-row">
+<span class="mock-file-icon">↓</span>
+<span class="mock-file-name">watchtower.litematic</span>
+</div>
+<div class="file-meta">2.4 KB · 384 blocks</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="container">
+<div class="section-head">
+<span class="section-eyebrow">What's included</span>
+<h2>Everything you need to build faster</h2>
+</div>
+<div class="features-grid">
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+</div>
+<h3>3D blueprint viewer</h3>
+<p>Orbit, zoom, and pan around your build with real block textures. No flat 2D previews.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+</div>
+<h3>AI editing</h3>
+<p>Select any part of the structure and ask the AI to change it. "Make the roof red", done.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+</div>
+<h3>One-click export</h3>
+<p>Download the file, drop it in your Minecraft <code>saves</code> folder, paste with Litematica.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+</div>
+<h3>250+ blocks</h3>
+<p>All the latest blocks from Minecraft 1.20, including cherry, bamboo, mangrove, sculk, and more.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+</div>
+<h3>Unlimited revisions</h3>
+<p>Iterate as much as you want. The AI remembers your structure and refines it on every request.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</div>
+<h3>Discord community</h3>
+<p>Share builds, request features, and showcase what you made in our 4,000+ member Discord.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="logos">
+<div class="container">
+<p class="logos-label">Works with the tools you already use</p>
+<div class="logos-row">
+<div class="logo-pill"><span class="lp-icon">▣</span> Litematica</div>
+<div class="logo-pill"><span class="lp-icon">▤</span> Minecraft 1.20</div>
+<div class="logo-pill"><span class="lp-icon">◈</span> Claude AI</div>
+<div class="logo-pill"><span class="lp-icon">⬡</span> Three.js</div>
+<div class="logo-pill"><span class="lp-icon">✦</span> Singleplayer</div>
+<div class="logo-pill"><span class="lp-icon">⬢</span> Multiplayer</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<div class="cta-box">
+<div class="cta-particles">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="cta-shine"></div>
+<h2>Ready to build something impossible?</h2>
+<p>Free plan includes 3 generations per day. No credit card required.</p>
+<div class="cta-actions">
+<a href="workspace.html" class="btn btn-primary btn-lg">Start building →</a>
+<a href="pricing.html" class="btn btn-ghost-light">View pricing</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-inner">
+<div class="footer-brand">
+<a href="index.html" class="logo">
+<img src="assets/logo.png" alt="LitematicAI" class="logo-img">
+<span class="logo-text">LitematicAI</span>
+</a>
+<p>AI-powered Minecraft structure generator.</p>
+<div class="footer-socials">
+<a href="https://discord.gg/litematicai" target="_blank" aria-label="Discord" class="social-link">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+</a>
+<a href="#" aria-label="Twitter" class="social-link">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</a>
+<a href="#" aria-label="YouTube" class="social-link">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</a>
+<a href="#" aria-label="GitHub" class="social-link">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Product</h4>
+<a href="workspace.html">App</a>
+<a href="pricing.html">Pricing</a>
+<a href="#features">Features</a>
+</div>
+<div class="footer-col">
+<h4>Community</h4>
+<a href="https://discord.gg/litematicai" target="_blank">Discord</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+</div>
+<div class="footer-col">
+<h4>Legal</h4>
+<a href="#">Terms</a>
+<a href="#">Privacy</a>
+<a href="#">Refund policy</a>
+</div>
+</div>
+<div class="footer-bottom">© 2024 LitematicAI.net — Not affiliated with Mojang or Microsoft.</div>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const HCanvas = document.getElementById('hero-canvas');
+if (HCanvas) {
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, HCanvas.clientWidth / HCanvas.clientHeight, 0.1, 1000);
+camera.position.set(20, 18, 20);
+const renderer = new THREE.WebGLRenderer({ canvas: HCanvas, antialias: true, alpha: true });
+renderer.setSize(HCanvas.clientWidth, HCanvas.clientHeight, false);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(30, 40, 20); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0x48cae4, 0.5); dl2.position.set(-20, 10, -20); scene.add(dl2);
+let autoRotate = true;
+const controls = {
+update: function() { if (autoRotate) { const t = performance.now() * 0.0005; camera.position.x = Math.cos(t) * 28 + 14; camera.position.z = Math.sin(t) * 28 + 14; camera.lookAt(0, 4, 0); } }
+};
+const colors = [0x0a7ea4, 0x2d9cc0, 0x48cae4, 0x086483, 0x0ea5e9, 0x06b6d4];
+const tower = new THREE.Group();
+for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) {
+if (Math.abs(x) === 4 || Math.abs(z) === 4) {
+const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: 0x7a7a7a }));
+b.position.set(x + 0.5, 0.5, z + 0.5);
+tower.add(b);
+}
+}
+for (let y = 1; y < 6; y++) for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) {
+if (Math.abs(x) === 4 || Math.abs(z) === 4) {
+const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: colors[Math.floor(Math.random() * colors.length)] }));
+b.position.set(x + 0.5, y + 0.5, z + 0.5);
+tower.add(b);
+}
+}
+const towerPositions = [[-3,-3],[-3,3],[3,-3],[3,3]];
+towerPositions.forEach(([tx,tz]) => {
+for (let y = 1; y < 9; y++) for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+if (dx === -1 || dx === 1 || dz === -1 || dz === 1 || y === 8) {
+const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: colors[Math.floor(Math.random() * colors.length)] }));
+b.position.set(tx + dx + 0.5, y + 0.5, tz + dz + 0.5);
+tower.add(b);
+}
+}
+});
+scene.add(tower);
+const grid = new THREE.GridHelper(20, 20, 0x0a7ea4, 0x1e293b);
+grid.position.y = 0;
+grid.material.opacity = 0.3;
+grid.material.transparent = true;
+scene.add(grid);
+function animate() {
+requestAnimationFrame(animate);
+controls.update();
+renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => {
+if (HCanvas.clientWidth === 0) return;
+camera.aspect = HCanvas.clientWidth / HCanvas.clientHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(HCanvas.clientWidth, HCanvas.clientHeight, false);
+});
+}
+</script>
+</body>
+</html>

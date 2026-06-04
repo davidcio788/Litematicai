@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workspace — LitematicAI</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+<a href="index.html" class="logo">
+<img src="assets/logo.png" alt="LitematicAI" class="logo-img">
+<span class="logo-text">LitematicAI</span>
+<span class="logo-blocks"><span class="lb"></span><span class="lb"></span><span class="lb"></span></span>
+</a>
+<input type="text" id="structure-name" class="structure-name" value="Untitled Structure" placeholder="Untitled Structure">
+<div class="topbar-right">
+<!-- Filled by updateAuthUI() -->
+</div>
+</header>
+
+<main class="workspace">
+<aside class="panel panel-left">
+<div class="panel-section">
+<div class="panel-label">Tools</div>
+<div class="tools">
+<button class="tool-btn active" data-tool="select" title="Select (V)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+<span>Select</span>
+</button>
+<button class="tool-btn" data-tool="delete" title="Delete (D)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+<span>Delete</span>
+</button>
+<button class="tool-btn" data-tool="paint" title="Paint (P)">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 11h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M19 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5z"/></svg>
+<span>Paint</span>
+</button>
+</div>
+</div>
+
+<div class="panel-section panel-palette">
+<div class="panel-label">Blocks</div>
+<input type="text" id="block-search" class="block-search" placeholder="Search 250+ blocks...">
+<div class="block-categories" id="block-categories">
+<button class="cat-btn active" data-cat="all">All</button>
+<button class="cat-btn" data-cat="wood">Wood</button>
+<button class="cat-btn" data-cat="stone">Stone</button>
+<button class="cat-btn" data-cat="decoration">Decor</button>
+<button class="cat-btn" data-cat="nether">Nether</button>
+<button class="cat-btn" data-cat="redstone">Redstone</button>
+<button class="cat-btn" data-cat="ores">Ores</button>
+</div>
+<div class="blocks-list" id="blocks-list"></div>
+</div>
+</aside>
+
+<div class="viewer-container" id="viewer-container">
+<canvas id="viewer"></canvas>
+
+<div class="viewer-hud viewer-hud-tl">
+<div class="hud-pill" id="viewer-info">Drag to orbit · Scroll to zoom · Click to select</div>
+</div>
+
+<div class="viewer-hud viewer-hud-bl">
+<div class="hud-pill" id="tool-info">
+<span class="hud-icon">◰</span>
+<span>Select: click blocks. Shift+click to multi-select. Esc to clear.</span>
+</div>
+</div>
+
+<div class="viewer-hud viewer-hud-br">
+<div class="hud-controls">
+<button class="hud-btn" id="reset-view" title="Reset view">⌂</button>
+<button class="hud-btn active" id="toggle-grid" title="Grid">▦</button>
+<button class="hud-btn active" id="toggle-axes" title="Axes">⊕</button>
+<button class="hud-btn" id="toggle-wireframe" title="Wireframe">◇</button>
+</div>
+</div>
+
+<div class="viewer-empty" id="viewer-empty">
+<div class="empty-inner">
+<div class="empty-mark">
+<img src="assets/logo.png" alt="" class="empty-logo">
+</div>
+<h2>Describe your build</h2>
+<p>Type a prompt on the right and Claude will generate a 3D blueprint. Edit it visually, then export the <code>.litematic</code>.</p>
+<div class="empty-examples">
+<p class="empty-label">Try one of these</p>
+<button class="example-btn" data-prompt="A cozy medieval cottage with a thatched roof, stone chimney, small garden, and oak door">Medieval cottage</button>
+<button class="example-btn" data-prompt="A modern luxury mansion with infinity pool, large windows, and rooftop terrace">Modern mansion</button>
+<button class="example-btn" data-prompt="A floating sky island with a giant oak tree, small cottage, and a waterfall">Sky island</button>
+<button class="example-btn" data-prompt="An underground dwarven fortress with lava forges and treasure vaults">Dwarf fortress</button>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="panel panel-right">
+<div class="panel-section">
+<div class="prompt-head">
+<div class="panel-label">Build with AI</div>
+<select id="size-select" class="size-select">
+<option value="small">Small</option>
+<option value="medium" selected>Medium</option>
+<option value="large">Large</option>
+<option value="epic">Epic</option>
+</select>
+</div>
+<textarea id="prompt-input" class="prompt-input" placeholder="A medieval castle with four towers, a drawbridge, throne room, and a courtyard with a fountain..."></textarea>
+<button id="generate-btn" class="btn btn-primary btn-block">
+<span>Generate structure</span>
+</button>
+</div>
+
+<div class="panel-section ai-section">
+<div class="ai-head">
+<div class="panel-label">AI assistant</div>
+<button class="ai-clear" id="ai-clear-btn" title="Clear">Clear</button>
+</div>
+<div class="ai-messages" id="ai-messages">
+<div class="ai-msg system">
+<strong>Generate a structure first.</strong> Then I can help you edit it. Try:
+<ul>
+<li>"Make the roof red"</li>
+<li>"Add more windows"</li>
+<li>"Replace all stone with cobblestone"</li>
+</ul>
+</div>
+</div>
+<div class="selection-bar" id="selection-info">
+<span class="sel-dot"></span>
+<span id="selection-text">No selection</span>
+</div>
+<div class="quick-actions">
+<button class="quick-btn" data-prompt="Make it more detailed">More detail</button>
+<button class="quick-btn" data-prompt="Add more windows">Add windows</button>
+<button class="quick-btn" data-prompt="Make it taller">Taller</button>
+<button class="quick-btn" data-prompt="Add a garden">Add garden</button>
+</div>
+<div class="ai-input-row">
+<textarea id="ai-input" placeholder="What would you like to change?" rows="2"></textarea>
+<button id="ai-send-btn" class="btn-send" title="Send">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+</button>
+</div>
+</div>
+</aside>
+</main>
+
+<footer class="statusbar">
+<div class="stat"><span class="stat-label">Blocks</span> <span id="stat-blocks">0</span></div>
+<div class="stat"><span class="stat-label">Size</span> <span id="stat-size">—</span></div>
+<div class="stat"><span class="stat-label">Selected</span> <span id="stat-selected">0</span></div>
+<div class="stat"><span class="stat-label">Textures</span> <span id="stat-textures">0/0</span></div>
+<div class="stat"><span class="stat-label">Tool</span> <span id="stat-tool">Select</span></div>
+<div class="stat stat-right"><span class="stat-label">FPS</span> <span id="stat-fps">60</span></div>
+</footer>
+
+<div id="loading-overlay" class="loading-overlay" style="display:none">
+<div class="loading-content">
+<div class="loading-spinner"></div>
+<div class="loading-text" id="loading-text">Generating...</div>
+<div class="loading-sub" id="loading-sub">Claude is placing blocks</div>
+<div class="loading-bar"><div class="loading-bar-fill" id="loading-bar"></div></div>
+</div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/blocks.js"></script>
+<script src="js/nbt.js"></script>
+<script src="js/litematic.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
